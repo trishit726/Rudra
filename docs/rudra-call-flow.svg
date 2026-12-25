@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" role="img" aria-labelledby="title desc">
+  <title id="title">Rudra planned voice reminder flow</title>
+  <desc id="desc">The user configures a reminder and consent in Rudra. The planned backend and scheduler trigger Sarvam Voice Agents, which calls the user's phone and returns a call result to the app.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#667d35"/></marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#33411e" flood-opacity=".09"/></filter>
+    <style>
+      .box{fill:#fbf9f0;stroke:#d9d8c5;stroke-width:2;rx:18;filter:url(#shadow)}
+      .planned{fill:#f5f2df;stroke:#9aa76d;stroke-dasharray:8 6}
+      .title{font:700 20px 'DM Sans',Arial,sans-serif;fill:#20251a}
+      .copy{font:15px 'DM Sans',Arial,sans-serif;fill:#5e6252}
+      .tag{font:700 11px 'DM Sans',Arial,sans-serif;letter-spacing:1.2px;fill:#748744}
+      .wire{fill:none;stroke:#667d35;stroke-width:3;marker-end:url(#arrow)}
+      .return{fill:none;stroke:#a5b16e;stroke-width:2.5;stroke-dasharray:7 6;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1280" height="420" rx="24" fill="#f4f1e5"/>
+  <text x="40" y="48" class="tag">RUDRA · PLANNED VOICE REMINDER FLOW</text>
+  <text x="40" y="82" class="copy">Frontend is in place; the dashed boxes are the call backend work still to connect.</text>
+
+  <path class="wire" d="M245 210H278"/><path class="wire" d="M490 210H523"/><path class="wire" d="M735 210H768"/><path class="wire" d="M980 210H1013"/>
+  <path class="return" d="M1118 305V354H390V305"/>
+
+  <g transform="translate(35 130)">
+    <rect class="box" width="210" height="160"/>
+    <text x="20" y="29" class="tag">CURRENT UI</text>
+    <text x="20" y="64" class="title">Rudra app</text>
+    <text x="20" y="94" class="copy">Reminder + time</text>
+    <text x="20" y="118" class="copy">Phone + call consent</text>
+    <text x="20" y="142" class="copy">Pause / edit controls</text>
+  </g>
+  <g transform="translate(280 130)">
+    <rect class="box planned" width="210" height="160"/>
+    <text x="20" y="29" class="tag">TO BUILD</text>
+    <text x="20" y="64" class="title">App backend</text>
+    <text x="20" y="94" class="copy">Validate consent</text>
+    <text x="20" y="118" class="copy">Store phone securely</text>
+    <text x="20" y="142" class="copy">Track reminder state</text>
+  </g>
+  <g transform="translate(525 130)">
+    <rect class="box planned" width="210" height="160"/>
+    <text x="20" y="29" class="tag">TO BUILD</text>
+    <text x="20" y="64" class="title">Scheduler</text>
+    <text x="20" y="94" class="copy">Check chosen timezone</text>
+    <text x="20" y="118" class="copy">Trigger due reminders</text>
+    <text x="20" y="142" class="copy">Respect pause / stop</text>
+  </g>
+  <g transform="translate(770 130)">
+    <rect class="box planned" width="210" height="160"/>
+    <text x="20" y="29" class="tag">SARVAM</text>
+    <text x="20" y="64" class="title">Voice Agents</text>
+    <text x="20" y="94" class="copy">Run the conversation</text>
+    <text x="20" y="118" class="copy">Handle speech + reply</text>
+    <text x="20" y="142" class="copy">Send call status back</text>
+  </g>
+  <g transform="translate(1015 130)">
+    <rect class="box" width="230" height="160"/>
+    <text x="20" y="29" class="tag">PHONE NETWORK</text>
+    <text x="20" y="64" class="title">User's phone</text>
+    <text x="20" y="94" class="copy">Receives the call</text>
+    <text x="20" y="118" class="copy">Answers or misses it</text>
+    <text x="20" y="142" class="copy">Outcome returns to app</text>
+  </g>
+  <text x="600" y="390" text-anchor="middle" class="copy">Call history should record status only; credentials and full phone numbers stay out of logs and source control.</text>
+</svg>
