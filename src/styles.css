@@ -190,7 +190,7 @@ h2, h3, p { overflow-wrap: anywhere; }
   *,*::before,*::after { scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important; }
   .pixel-intro { display:none; }
 }
-.consistency-card { width:calc(100% - 70px); max-width:1480px; min-height:225px; margin:24px auto 0; padding:18px 22px 78px; position:relative; isolation:isolate; display:flex; align-items:flex-start; overflow:hidden; border:1px solid #e0dece; border-radius:18px; background:#fbf9f0; box-shadow:var(--shadow); }
+.consistency-card { width:100%; max-width:1480px; min-height:225px; margin:24px auto 0; padding:18px 22px 78px; position:relative; isolation:isolate; display:flex; align-items:flex-start; overflow:hidden; border:1px solid #e0dece; border-radius:18px; background:#fbf9f0; box-shadow:var(--shadow); }
 .consistency-content { position:relative; z-index:2; width:100%; display:grid; grid-template-columns:minmax(255px,1fr) minmax(530px,2.15fr) minmax(110px,.45fr); align-items:start; gap:18px; }
 .consistency-title { display:flex; align-items:center; gap:12px; color:#58722c; padding-top:4px; }
 .consistency-title h2 { color:var(--ink); font:600 25px/1.05 var(--serif); letter-spacing:-.035em; margin:0; white-space:nowrap; }
@@ -226,7 +226,7 @@ h2, h3, p { overflow-wrap: anywhere; }
   .heat { width:12px; height:12px; }
 }
 @media (max-width: 780px) {
-  .consistency-card { width:calc(100% - 22px); min-height:260px; padding:13px 11px 60px; margin-top:17px; border-radius:14px; }
+  .consistency-card { width:100%; min-height:260px; padding:13px 11px 60px; margin-top:17px; border-radius:14px; }
   .consistency-content { grid-template-columns:1fr auto; gap:12px; }
   .consistency-title { grid-column:1/-1; }
   .consistency-title h2 { font-size:21px; }
@@ -241,4 +241,63 @@ h2, h3, p { overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) {
   .tracker-landscape-back,.tracker-landscape-front,.tracker-tree { transform:none!important; }
   .tracker-light { display:none; }
+}
+
+/* Home consistency tracker: keep the original landscape still and uninterrupted. */
+.tracker-landscape { z-index:1; }
+.tracker-tree-left { transform:scaleX(-1); }
+.tracker-tree-right { transform:none; }
+
+/* Phone reminder setup */
+.call-setup { margin:0 0 18px; padding:22px 24px 18px; border:1px solid #dedccd; border-radius:20px; background:rgba(251,249,240,.95); box-shadow:var(--shadow); }
+.call-setup-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:20px; margin-bottom:19px; }
+.call-setup-heading .eyebrow { color:#60772d; font-size:10px; font-weight:800; letter-spacing:.16em; }
+.call-setup-heading h2 { margin:5px 0 5px; font:600 clamp(23px,2.2vw,30px)/1.08 var(--serif); letter-spacing:-.035em; }
+.call-setup-heading p { max-width:580px; margin:0; color:#686b5f; font-size:13px; line-height:1.5; }
+.api-status { display:inline-flex; align-items:center; flex:none; gap:8px; padding:9px 12px; border:1px solid #dedccd; border-radius:99px; background:#f5f3e8; color:#62645a; font-size:11px; font-weight:700; white-space:nowrap; }
+.api-status i { width:8px; height:8px; border-radius:50%; background:#9b9c8d; }
+.api-status.ready { border-color:#c7d4a0; background:#eff3dc; color:#46651f; }.api-status.ready i { background:#6f9637; }
+.api-status.needs-setup { border-color:#e4d4a2; background:#fbf5df; color:#76611f; }.api-status.needs-setup i { background:#c49b35; }
+.api-status.offline { border-color:#e1c7be; background:#faf0eb; color:#8a4c39; }.api-status.offline i { background:#b4684f; }
+.indus-setup-note { display:grid; grid-template-columns:25px 1fr auto; align-items:center; gap:11px; padding:12px 14px; margin:0 0 17px; border:1px solid #e3dfc9; border-radius:13px; background:#f5f3e7; color:#5a6e2c; }
+.indus-setup-note p { display:grid; gap:3px; margin:0; color:var(--ink); font-size:12px; }
+.indus-setup-note p span { color:#686b5f; line-height:1.4; }
+.indus-setup-note a { display:flex; align-items:center; gap:3px; color:#46651f; font-size:11px; font-weight:800; text-decoration:none; white-space:nowrap; }
+.indus-setup-note a:hover { text-decoration:underline; }
+.reminder-form { display:grid; grid-template-columns:minmax(220px,1.2fr) minmax(170px,.9fr) minmax(135px,.72fr) minmax(140px,.76fr); gap:13px 14px; align-items:end; }
+.reminder-field { display:flex; min-width:0; flex-direction:column; gap:7px; color:#46493f; font-size:11px; font-weight:700; }
+.reminder-field input,.reminder-field select { width:100%; min-width:0; height:42px; padding:0 12px; border:1px solid #d9d8c7; border-radius:11px; outline:none; background:#fffef8; color:#25281f; font:500 13px 'DM Sans',sans-serif; }
+.reminder-field input:focus,.reminder-field select:focus { border-color:#879b50; box-shadow:0 0 0 3px rgba(135,155,80,.14); }
+.timezone-field b { display:flex; align-items:center; min-height:42px; overflow:hidden; padding:0 12px; border:1px solid #e3e1d4; border-radius:11px; background:#f3f1e6; color:#505448; font-size:12px; text-overflow:ellipsis; white-space:nowrap; }
+.call-consent { grid-column:1/-1; display:flex; align-items:flex-start; gap:9px; color:#56594e; font-size:11px; line-height:1.45; }
+.call-consent input { width:16px; height:16px; flex:none; margin:1px 0 0; accent-color:#58782a; }
+.reminder-actions { grid-column:1/-1; display:flex; flex-wrap:wrap; align-items:center; gap:9px; padding-top:2px; }
+.reminder-actions .save-button,.reminder-actions .test-call { min-height:40px; padding:0 16px; font-size:12px; }
+.reminder-actions .save-button:disabled,.reminder-actions .test-call:disabled { cursor:not-allowed; opacity:.48; }
+.reminder-actions .test-call { margin-left:0; border-color:#d9d8c7; }
+.call-message { margin:12px 0 0; padding:10px 12px; border-radius:10px; background:#f4f2e7; color:#4b5540; font-size:12px; line-height:1.45; }
+.saved-reminders { margin-top:19px; border-top:1px solid #e5e2d5; padding-top:14px; }
+.saved-reminders h3 { margin:0 0 8px; color:#303329; font:600 17px var(--serif); }
+.empty-reminders { margin:0; padding:11px 12px; border-radius:10px; background:#f6f4eb; color:#737568; font-size:12px; }
+.saved-reminder { display:grid; grid-template-columns:34px minmax(0,1fr) 36px 34px; align-items:center; gap:10px; padding:10px 0; border-top:1px solid #eeecdf; }
+.reminder-kind-icon { width:32px; height:32px; display:grid; place-items:center; border-radius:10px; background:#edf0d6; color:#617b2c; }
+.saved-reminder-copy { display:grid; gap:3px; min-width:0; }.saved-reminder-copy b { font-size:12px; }.saved-reminder-copy small { overflow:hidden; color:#737568; font-size:10px; text-overflow:ellipsis; white-space:nowrap; }
+.saved-reminder.paused { opacity:.58; }
+
+@media (max-width: 780px) {
+  .consistency-card { min-height:250px; }
+  .tracker-art { height:68px; }
+  .tracker-tree { height:68px; width:51px; }
+  .call-setup { padding:17px 14px 14px; border-radius:15px; }
+  .call-setup-heading { display:grid; gap:11px; margin-bottom:14px; }
+  .call-setup-heading h2 { font-size:24px; }
+  .api-status { width:max-content; }
+  .indus-setup-note { grid-template-columns:21px 1fr; gap:8px; padding:10px; }
+  .indus-setup-note a { grid-column:2; }
+  .reminder-form { grid-template-columns:1fr 1fr; gap:11px; }
+  .phone-field,.call-consent,.reminder-actions { grid-column:1/-1; }
+  .reminder-field input,.reminder-field select,.timezone-field b { height:40px; min-height:40px; }
+  .reminder-actions { display:grid; grid-template-columns:1fr; }
+  .reminder-actions .save-button,.reminder-actions .test-call { justify-content:center; width:100%; }
+  .saved-reminder { grid-template-columns:32px minmax(0,1fr) 34px 30px; gap:6px; }
 }

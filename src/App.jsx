@@ -90,69 +90,11 @@ function PixelIntro({ onDone }) {
 }
 
 function WovenTrackerBanner() {
-  const bannerRef = useRef(null);
   const days = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
   const activity = [1,0,1,1,0,0,0, 0,1,0,1,1,0,0, 1,1,0,1,0,1,0, 1,0,0,1,0,0,1, 1,1,0,1,0,1,0, 0,1,1,0,1,1,0, 1,0,1,0,0,1,0, 1,1,0,0,1,0,1, 0,1,1,1,0,0,1, 1,0,1,0,1,0,0, 1,1,0,1,0,1,0, 0,1,0,1,1,0,1, 1,0,1,0,1,0,1, 1,1,0,0,1,0,1, 0,1,0,1,0,1,0, 1,1,0,1,0,0,1];
 
-  useEffect(() => {
-    const banner = bannerRef.current;
-    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (!banner || !finePointer.matches || reducedMotion.matches) return;
-
-    let targetX = 0;
-    let targetY = 0;
-    let x = 0;
-    let y = 0;
-    let glow = 0;
-    let targetGlow = 0;
-    let frame = 0;
-
-    const animate = () => {
-      x += (targetX - x) * .12;
-      y += (targetY - y) * .12;
-      glow += (targetGlow - glow) * .12;
-      banner.style.setProperty('--woven-back-x', `${x * 1.4}px`);
-      banner.style.setProperty('--woven-back-y', `${y * 1.2}px`);
-      banner.style.setProperty('--woven-front-x', `${x * 4.2}px`);
-      banner.style.setProperty('--woven-front-y', `${y * 3}px`);
-      banner.style.setProperty('--woven-cursor-x', `${50 + x * 48}%`);
-      banner.style.setProperty('--woven-cursor-y', `${50 + y * 48}%`);
-      banner.style.setProperty('--woven-glow', glow.toFixed(3));
-
-      if (Math.abs(targetX - x) > .01 || Math.abs(targetY - y) > .01 || Math.abs(targetGlow - glow) > .01) {
-        frame = requestAnimationFrame(animate);
-      } else {
-        frame = 0;
-      }
-    };
-
-    const onPointerMove = (event) => {
-      const bounds = banner.getBoundingClientRect();
-      targetX = ((event.clientX - bounds.left) / bounds.width - .5) * 2;
-      targetY = ((event.clientY - bounds.top) / bounds.height - .5) * 2;
-      targetGlow = .14;
-      if (!frame) frame = requestAnimationFrame(animate);
-    };
-
-    const onPointerLeave = () => {
-      targetX = 0;
-      targetY = 0;
-      targetGlow = 0;
-      if (!frame) frame = requestAnimationFrame(animate);
-    };
-
-    banner.addEventListener('pointermove', onPointerMove, { passive: true });
-    banner.addEventListener('pointerleave', onPointerLeave, { passive: true });
-    return () => {
-      banner.removeEventListener('pointermove', onPointerMove);
-      banner.removeEventListener('pointerleave', onPointerLeave);
-      if (frame) cancelAnimationFrame(frame);
-    };
-  }, []);
-
   return (
-    <section ref={bannerRef} className="consistency-card page-wrap" aria-labelledby="consistency-title">
+    <section className="consistency-card" aria-labelledby="consistency-title">
       <div className="consistency-content">
         <div className="consistency-title"><CalendarDays size={31}/><div><h2 id="consistency-title">Consistency Tracker</h2><p>Your workout activity over the last 4 weeks.</p></div></div>
         <div className="consistency-chart" aria-label="Activity by weekday across the last four weeks">
@@ -168,12 +110,9 @@ function WovenTrackerBanner() {
         <div className="consistency-score"><small>This Month</small><strong>86%</strong><span>Consistency</span></div>
       </div>
       <div className="tracker-art" aria-hidden="true">
-        <img className="tracker-landscape tracker-landscape-base" src={A('image_3','consistency_pixel_landscape')} alt="" />
-        <img className="tracker-landscape tracker-landscape-back" src={A('image_3','consistency_pixel_landscape')} alt="" />
-        <img className="tracker-landscape tracker-landscape-front" src={A('image_3','consistency_pixel_landscape')} alt="" />
+        <img className="tracker-landscape" src={A('image_3','consistency_pixel_landscape')} alt="" />
         <img className="tracker-tree tracker-tree-left" src={A('image_3','consistency_tree_illustration')} alt="" />
         <img className="tracker-tree tracker-tree-right" src={A('image_3','consistency_tree_illustration')} alt="" />
-        <span className="tracker-light" />
       </div>
     </section>
   );
@@ -274,6 +213,7 @@ function HomePage({ setPage }) {
           </div>
         </aside>
       </div>
+      <WovenTrackerBanner />
     </main>
   );
 }
@@ -359,6 +299,113 @@ const flowSeed = [
   { id:'meal', title:'Protein Intake', time:'Daily · 1:00 PM', icon:A('image_2','active_flow_meal_icon'), active:true },
   { id:'check', title:'Workout Check', time:'Daily · 8:00 PM', icon:A('image_2','active_flow_check_icon'), active:true },
 ];
+
+function CallReminderSetup() {
+  const [phone, setPhone] = useState('');
+  const [reminderType, setReminderType] = useState('gym');
+  const [reminderTime, setReminderTime] = useState('07:00');
+  const [timezone] = useState(() => Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Kolkata');
+  const [consent, setConsent] = useState(false);
+  const [reminders, setReminders] = useState([]);
+  const [apiReady, setApiReady] = useState(false);
+  const [apiOnline, setApiOnline] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState('');
+
+  const readResponse = async (response) => {
+    const data = response.status === 204 ? {} : await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.detail || 'The request could not be completed.');
+    return data;
+  };
+  const refresh = async () => {
+    const [healthResponse, listResponse] = await Promise.all([fetch('/api/health'), fetch('/api/reminders')]);
+    const health = await readResponse(healthResponse);
+    const list = await readResponse(listResponse);
+    setApiOnline(true);
+    setApiReady(health.voice_agent_ready);
+    setReminders(list.reminders || []);
+  };
+
+  useEffect(() => {
+    let mounted = true;
+    Promise.all([fetch('/api/health'), fetch('/api/reminders')]).then(async ([healthResponse, listResponse]) => {
+      const [health, list] = await Promise.all([readResponse(healthResponse), readResponse(listResponse)]);
+      if (mounted) {
+        setApiOnline(true);
+        setApiReady(health.voice_agent_ready);
+        setReminders(list.reminders || []);
+      }
+    }).catch(() => { if (mounted) setApiOnline(false); });
+    return () => { mounted = false; };
+  }, []);
+
+  const saveReminder = async (event) => {
+    event.preventDefault();
+    if (!consent) return setMessage('Opt in to calls before saving this reminder.');
+    setBusy(true); setMessage('');
+    try {
+      await readResponse(await fetch('/api/reminders', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({phone,reminder_type:reminderType,reminder_time:reminderTime,timezone,consent}),
+      }));
+      await refresh();
+      setMessage(apiReady ? 'Reminder saved. Rudra will call at the time you chose.' : 'Reminder saved. Add the Indus Voice Agent and phone connection values before calls can start.');
+    } catch (error) { setMessage(error.message); }
+    finally { setBusy(false); }
+  };
+
+  const placeTestCall = async () => {
+    if (!consent) return setMessage('Opt in to calls before placing a test call.');
+    if (!window.confirm(`Place a real call now to ${phone}?`)) return;
+    setBusy(true); setMessage('');
+    try {
+      const result = await readResponse(await fetch('/api/calls/test', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({phone,reminder_type:reminderType,reminder_time:reminderTime,timezone,consent,confirm_call:true}),
+      }));
+      setMessage(`Call started. Attempt ID: ${result.attempt_id}`);
+    } catch (error) { setMessage(error.message); }
+    finally { setBusy(false); }
+  };
+
+  const toggleReminder = async (reminder) => {
+    setBusy(true); setMessage('');
+    try {
+      await readResponse(await fetch(`/api/reminders/${reminder.id}?active=${!reminder.active}`, {method:'PATCH'}));
+      await refresh();
+    } catch (error) { setMessage(error.message); }
+    finally { setBusy(false); }
+  };
+  const removeReminder = async (id) => {
+    setBusy(true); setMessage('');
+    try {
+      await readResponse(await fetch(`/api/reminders/${id}`, {method:'DELETE'}));
+      await refresh();
+    } catch (error) { setMessage(error.message); }
+    finally { setBusy(false); }
+  };
+
+  return (
+    <section className="call-setup card-surface">
+      <div className="call-setup-heading"><div><span className="eyebrow">PHONE REMINDERS</span><h2>Set up your calling routine</h2><p>Choose a number and a time. Rudra will call only after you opt in.</p></div><span className={`api-status ${apiReady?'ready':apiOnline?'needs-setup':'offline'}`}><i />{apiReady?'Calling ready':apiOnline?'Indus setup needed':'Reminder service offline'}</span></div>
+      {!apiReady&&<div className="indus-setup-note"><Phone size={18}/><p><b>{apiOnline?'Finish Indus calling setup':'Start the local reminder service first'}</b><span>{apiOnline?'Set up the outbound agent and phone connection in Indus, then add the required IDs to the project .env.':'Run the Python reminder API beside Vite. See the Indus setup notes for the exact values and locations.'}</span></p><a href="/indus-outbound-setup.md" target="_blank" rel="noreferrer">Setup guide <ChevronRight size={15}/></a></div>}
+      <form className="reminder-form" onSubmit={saveReminder}>
+        <label className="reminder-field phone-field"><span>Phone number</span><input type="tel" inputMode="tel" autoComplete="tel" placeholder="+91 98765 43210" value={phone} onChange={event=>setPhone(event.target.value)} required /></label>
+        <label className="reminder-field"><span>Reminder</span><select value={reminderType} onChange={event=>setReminderType(event.target.value)}><option value="gym">Gym session</option><option value="protein">Protein / nutrition habit</option></select></label>
+        <label className="reminder-field"><span>Call time</span><input type="time" value={reminderTime} onChange={event=>setReminderTime(event.target.value)} required /></label>
+        <div className="reminder-field timezone-field"><span>Timezone</span><b>{timezone}</b></div>
+        <label className="call-consent"><input type="checkbox" checked={consent} onChange={event=>setConsent(event.target.checked)} /><span>I agree Rudra can call this number at the time I set. I can pause or delete the reminder anytime.</span></label>
+        <div className="reminder-actions"><button className="save-button" type="submit" disabled={busy||!apiOnline}>{busy?'Saving…':'Save daily reminder'}</button><button className="test-call" type="button" onClick={placeTestCall} disabled={busy||!apiOnline||!apiReady}><Phone size={15}/> Place test call now</button></div>
+      </form>
+      {message&&<p className="call-message" role="status">{message}</p>}
+      <div className="saved-reminders"><h3>Your reminders</h3>{reminders.length===0?<p className="empty-reminders">No reminders saved yet.</p>:reminders.map(reminder=><div className={`saved-reminder ${reminder.active?'':'paused'}`} key={reminder.id}>
+        <span className="reminder-kind-icon">{reminder.reminder_type==='gym'?<Dumbbell size={18}/>:<Flame size={18}/>}</span><span className="saved-reminder-copy"><b>{reminder.reminder_type==='gym'?'Gym session':'Protein / nutrition'}</b><small>Daily at {reminder.reminder_time} · {reminder.timezone} · {reminder.phone}</small></span>
+        <button className={`switch ${reminder.active?'on':''}`} role="switch" aria-checked={reminder.active} aria-label={`${reminder.active?'Pause':'Resume'} reminder`} disabled={busy} onClick={()=>toggleReminder(reminder)}><i/></button><button className="icon-button" aria-label="Delete reminder" disabled={busy} onClick={()=>removeReminder(reminder.id)}><X size={17}/></button>
+      </div>)}</div>
+    </section>
+  );
+}
+
 function VoicePage() {
   const [flows, setFlows] = useState(flowSeed);
   const [notice, setNotice] = useState(false);
@@ -366,6 +413,7 @@ function VoicePage() {
   return (
     <main className="page-wrap section-page voice-page">
       <SectionHeader eyebrow="OUTBOUND VOICE AGENT" title="Design your fitness agent." subtitle="Build a personalized calling routine with a visual flow." art={A('image_2','voice_agent_hero_landscape')} />
+      <CallReminderSetup />
       <div className="voice-layout">
         <aside className="voice-blocks card-surface"><div className="sidebar-heading"><Settings2/><div><h2>Build & Configure</h2><p>Add blocks to create your voice agent.</p></div></div>
           {[
@@ -389,7 +437,7 @@ function VoicePage() {
           <section className="active-flows card-surface"><div className="active-flows-heading"><div><span className="stack-icon">▱</span><h2>Your Active Flows ({flows.filter(f=>f.active).length})</h2></div><button onClick={()=>setNotice(true)}><Plus size={16}/> New Flow</button></div>{flows.map(flow=><div className="active-flow" key={flow.id}><img src={flow.icon} alt=""/><span><b>{flow.title}</b><small>{flow.time}</small></span><button className={`switch ${flow.active?'on':''}`} role="switch" aria-checked={flow.active} aria-label={`Toggle ${flow.title}`} onClick={()=>toggleFlow(flow.id)}><i/></button><button className="icon-button"><MoreHorizontal size={18}/></button></div>)}</section>
         </aside>
       </div>
-      {notice&&<div className="modal-backdrop" onClick={()=>setNotice(false)}><div className="coming-modal" onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setNotice(false)} aria-label="Close"><X size={19}/></button><span className="modal-spark"><Sparkles size={24}/></span><h2>Coming together soon</h2><p>This screen is the frontend prototype. Voice setup and calls will connect after the UI pass.</p><button className="dark-cta modal-ok" onClick={()=>setNotice(false)}>Got it</button></div></div>}
+      {notice&&<div className="modal-backdrop" onClick={()=>setNotice(false)}><div className="coming-modal" onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setNotice(false)} aria-label="Close"><X size={19}/></button><span className="modal-spark"><Sparkles size={24}/></span><h2>Visual flow preview</h2><p>The workflow blocks are a design preview. Use the phone reminder setup above to save a schedule or place a confirmed test call.</p><button className="dark-cta modal-ok" onClick={()=>setNotice(false)}>Got it</button></div></div>}
     </main>
   );
 }
@@ -398,7 +446,7 @@ function App() {
   const [page, setPage] = useState('home');
   const [intro, setIntro] = useState(true);
   const finishIntro = useMemo(() => () => setIntro(false), []);
-  return <div className="app-shell"><Header page={page} setPage={setPage}/>{page==='home'?<HomePage setPage={setPage}/>:page==='workouts'?<WorkoutsPage/>:page==='plan'?<PlanPage/>:<VoicePage/>}<WovenTrackerBanner/>{intro&&<PixelIntro onDone={finishIntro}/>}</div>;
+  return <div className="app-shell"><Header page={page} setPage={setPage}/>{page==='home'?<HomePage setPage={setPage}/>:page==='workouts'?<WorkoutsPage/>:page==='plan'?<PlanPage/>:<VoicePage/>}{intro&&<PixelIntro onDone={finishIntro}/>}</div>;
 }
 
 export default App;

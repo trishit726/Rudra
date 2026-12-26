@@ -4,5 +4,6 @@
 __pycache__/
 node_modules/
 dist/
+data/
 *.py[cod]
 .DS_Store
