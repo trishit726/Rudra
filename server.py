@@ -128,6 +128,7 @@ def place_call(phone: str, reminder_type: str, reminder_time: str, timezone: str
         "app_config": {
             "app_id": os.environ["SARVAM_APP_ID"],
             "app_version": app_version,
+            "app_type": "agent",
             "connection_config": {
                 "connection_id": os.environ["SARVAM_CONNECTION_ID"],
                 "agent_phone_number": os.environ["SARVAM_AGENT_PHONE_NUMBER"],
@@ -135,7 +136,6 @@ def place_call(phone: str, reminder_type: str, reminder_time: str, timezone: str
             "agent_variables": {
                 "reminder_type": reminder_type,
                 "reminder_time": reminder_time,
-                "timezone": timezone,
             },
         },
         "user_config": {"user_phone_number": phone},
