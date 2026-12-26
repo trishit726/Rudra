@@ -43,6 +43,17 @@ python -m uvicorn server:app --host 127.0.0.1 --port 8010
 
 Vite proxies `/api` to the backend. The backend can save and manage reminders before the Sarvam outbound configuration is complete; placing a real call stays disabled until the required `.env` values are set.
 
+## Deploy frontend and API
+
+The repository includes `vercel.json` for the Vite single-page frontend and `render.yaml` for the FastAPI service. Deploy the repo to Render first, then deploy the same repo to Vercel.
+
+- On Render, set the Sarvam values from `.env.example` as secret environment variables. Set `FRONTEND_ORIGIN` to the Vercel site origin (for example `https://your-project.vercel.app`).
+- On Vercel, set `VITE_API_BASE_URL` to the Render service origin (for example `https://rudra-api.onrender.com`), then redeploy.
+- Render's default ephemeral filesystem does not preserve SQLite data across service restarts/redeploys. Add a persistent disk mounted at `/opt/render/project/src/data` before relying on saved reminders in production, or replace SQLite with hosted PostgreSQL.
+- Scheduled reminders require the Render service to stay awake. Confirm the chosen Render plan supports that before depending on timed calls.
+
+Never put Sarvam secrets in Vercel frontend variables or commit `.env`.
+
 See [Indus outbound setup](public/indus-outbound-setup.md) for where to get each value. Keep the API key private; `.env` is ignored by Git.
 
 ## Sarvam setup sample

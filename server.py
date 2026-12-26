@@ -76,9 +76,13 @@ def init_db() -> None:
                 last_called_date TEXT,
                 last_attempt_id TEXT,
                 last_status TEXT NOT NULL DEFAULT 'scheduled',
+                preferred_language TEXT NOT NULL DEFAULT 'en-IN',
                 created_at TEXT NOT NULL
             )"""
         )
+        columns = {row[1] for row in db.execute("PRAGMA table_info(reminders)").fetchall()}
+        if "preferred_language" not in columns:
+            db.execute("ALTER TABLE reminders ADD COLUMN preferred_language TEXT NOT NULL DEFAULT 'en-IN'")
 
 
 class ReminderInput(BaseModel):
@@ -86,6 +90,7 @@ class ReminderInput(BaseModel):
     reminder_type: Literal["gym", "protein"]
     reminder_time: str = Field(pattern=r"^\d{2}:\d{2}$")
     timezone: str = Field(min_length=1, max_length=64)
+    preferred_language: Literal["en-IN", "hi-IN", "bn-IN", "ta-IN", "te-IN", "mr-IN", "gu-IN", "kn-IN", "ml-IN", "pa-IN", "od-IN"] = "en-IN"
     consent: bool
 
     @field_validator("phone")
@@ -110,7 +115,7 @@ class ImmediateCallInput(ReminderInput):
     confirm_call: bool
 
 
-def place_call(phone: str, reminder_type: str, reminder_time: str, timezone: str) -> str:
+def place_call(phone: str, reminder_type: str, reminder_time: str, timezone: str, preferred_language: str) -> str:
     if not config_ready():
         raise HTTPException(
             status_code=503,
@@ -136,6 +141,7 @@ def place_call(phone: str, reminder_type: str, reminder_time: str, timezone: str
             "agent_variables": {
                 "reminder_type": reminder_type,
                 "reminder_time": reminder_time,
+                "preferred_language": preferred_language,
             },
         },
         "user_config": {"user_phone_number": phone},
@@ -176,6 +182,7 @@ def reminder_view(row: sqlite3.Row) -> dict:
         "reminder_type": row["reminder_type"],
         "reminder_time": row["reminder_time"],
         "timezone": row["timezone"],
+        "preferred_language": row["preferred_language"],
         "consent": bool(row["consent"]),
         "active": bool(row["active"]),
         "last_attempt_id": row["last_attempt_id"],
@@ -208,7 +215,7 @@ def scheduled_call_loop(stop: threading.Event) -> None:
                         continue
                     try:
                         attempt_id = place_call(
-                            row["phone"], row["reminder_type"], row["reminder_time"], row["timezone"]
+                            row["phone"], row["reminder_type"], row["reminder_time"], row["timezone"], row["preferred_language"]
                         )
                     except HTTPException:
                         with get_db() as db:
@@ -244,7 +251,7 @@ async def lifespan(_: FastAPI):
 app = FastAPI(title="Rudra local reminder API", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=[origin.strip() for origin in os.environ.get("FRONTEND_ORIGIN", "http://localhost:5173,http://127.0.0.1:5173").split(",") if origin.strip()],
     allow_methods=["GET", "POST", "PATCH", "DELETE"],
     allow_headers=["Content-Type"],
 )
@@ -274,9 +281,9 @@ def create_reminder(body: ReminderInput) -> dict:
     created_at = datetime.utcnow().isoformat(timespec="seconds") + "Z"
     with get_db() as db:
         db.execute(
-            "INSERT INTO reminders (id, phone, reminder_type, reminder_time, timezone, consent, active, created_at) "
-            "VALUES (?, ?, ?, ?, ?, 1, 1, ?)",
-            (reminder_id, body.phone, body.reminder_type, body.reminder_time, body.timezone, created_at),
+            "INSERT INTO reminders (id, phone, reminder_type, reminder_time, timezone, preferred_language, consent, active, created_at) "
+            "VALUES (?, ?, ?, ?, ?, ?, 1, 1, ?)",
+            (reminder_id, body.phone, body.reminder_type, body.reminder_time, body.timezone, body.preferred_language, created_at),
         )
         row = db.execute("SELECT * FROM reminders WHERE id = ?", (reminder_id,)).fetchone()
     return {"reminder": reminder_view(row)}
@@ -304,5 +311,5 @@ def delete_reminder(reminder_id: str) -> None:
 def test_call(body: ImmediateCallInput) -> dict:
     if not body.consent or not body.confirm_call:
         raise HTTPException(status_code=400, detail="Confirm that you consent to this immediate call.")
-    attempt_id = place_call(body.phone, body.reminder_type, body.reminder_time, body.timezone)
+    attempt_id = place_call(body.phone, body.reminder_type, body.reminder_time, body.timezone, body.preferred_language)
     return {"attempt_id": attempt_id, "status": "started"}

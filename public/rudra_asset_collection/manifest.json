@@ -1,0 +1,947 @@
+[
+  {
+    "source": "image_1",
+    "asset": "brand_logo",
+    "file": "image_1/brand_logo.png",
+    "crop_box": [
+      82,
+      22,
+      225,
+      70
+    ],
+    "size": [
+      143,
+      48
+    ]
+  },
+  {
+    "source": "image_1",
+    "asset": "header_avatar",
+    "file": "image_1/header_avatar.png",
+    "crop_box": [
+      1410,
+      23,
+      1465,
+      72
+    ],
+    "size": [
+      55,
+      49
+    ]
+  },
+  {
+    "source": "image_1",
+    "asset": "workout_hero_landscape",
+    "file": "image_1/workout_hero_landscape.png",
+    "crop_box": [
+      425,
+      104,
+      1485,
+      331
+    ],
+    "size": [
+      1060,
+      227
+    ]
+  },
+  {
+    "source": "image_1",
+    "asset": "bench_press_sprite",
+    "file": "image_1/bench_press_sprite.png",
+    "crop_box": [
+      125,
+      495,
+      260,
+      594
+    ],
+    "size": [
+      135,
+      99
+    ]
+  },
+  {
+    "source": "image_1",
+    "asset": "shoulder_press_sprite",
+    "file": "image_1/shoulder_press_sprite.png",
+    "crop_box": [
+      140,
+      632,
+      246,
+      741
+    ],
+    "size": [
+      106,
+      109
+    ]
+  },
+  {
+    "source": "image_1",
+    "asset": "dips_sprite",
+    "file": "image_1/dips_sprite.png",
+    "crop_box": [
+      154,
+      775,
+      254,
+      892
+    ],
+    "size": [
+      100,
+      117
+    ]
+  },
+  {
+    "source": "image_1",
+    "asset": "lateral_raise_sprite",
+    "file": "image_1/lateral_raise_sprite.png",
+    "crop_box": [
+      1100,
+      527,
+      1180,
+      589
+    ],
+    "size": [
+      80,
+      62
+    ]
+  },
+  {
+    "source": "image_1",
+    "asset": "triceps_pushdown_sprite",
+    "file": "image_1/triceps_pushdown_sprite.png",
+    "crop_box": [
+      1110,
+      609,
+      1174,
+      672
+    ],
+    "size": [
+      64,
+      63
+    ]
+  },
+  {
+    "source": "image_1",
+    "asset": "bicep_curl_sprite",
+    "file": "image_1/bicep_curl_sprite.png",
+    "crop_box": [
+      1110,
+      684,
+      1175,
+      746
+    ],
+    "size": [
+      65,
+      62
+    ]
+  },
+  {
+    "source": "image_1",
+    "asset": "squat_sprite",
+    "file": "image_1/squat_sprite.png",
+    "crop_box": [
+      1105,
+      758,
+      1185,
+      820
+    ],
+    "size": [
+      80,
+      62
+    ]
+  },
+  {
+    "source": "image_1",
+    "asset": "deadlift_sprite",
+    "file": "image_1/deadlift_sprite.png",
+    "crop_box": [
+      1105,
+      830,
+      1185,
+      895
+    ],
+    "size": [
+      80,
+      65
+    ]
+  },
+  {
+    "source": "image_1",
+    "asset": "timer_icon",
+    "file": "image_1/timer_icon.png",
+    "crop_box": [
+      1072,
+      369,
+      1118,
+      417
+    ],
+    "size": [
+      46,
+      48
+    ]
+  },
+  {
+    "source": "image_1",
+    "asset": "play_button",
+    "file": "image_1/play_button.png",
+    "crop_box": [
+      1352,
+      365,
+      1413,
+      422
+    ],
+    "size": [
+      61,
+      57
+    ]
+  },
+  {
+    "source": "image_1",
+    "asset": "exercise_section_icon",
+    "file": "image_1/exercise_section_icon.png",
+    "crop_box": [
+      1067,
+      467,
+      1109,
+      509
+    ],
+    "size": [
+      42,
+      42
+    ]
+  },
+  {
+    "source": "image_2",
+    "asset": "brand_logo",
+    "file": "image_2/brand_logo.png",
+    "crop_box": [
+      80,
+      14,
+      222,
+      58
+    ],
+    "size": [
+      142,
+      44
+    ]
+  },
+  {
+    "source": "image_2",
+    "asset": "header_avatar",
+    "file": "image_2/header_avatar.png",
+    "crop_box": [
+      1540,
+      12,
+      1590,
+      62
+    ],
+    "size": [
+      50,
+      50
+    ]
+  },
+  {
+    "source": "image_2",
+    "asset": "voice_agent_hero_landscape",
+    "file": "image_2/voice_agent_hero_landscape.png",
+    "crop_box": [
+      560,
+      60,
+      1670,
+      251
+    ],
+    "size": [
+      1110,
+      191
+    ]
+  },
+  {
+    "source": "image_2",
+    "asset": "call_trigger_icon",
+    "file": "image_2/call_trigger_icon.png",
+    "crop_box": [
+      55,
+      369,
+      102,
+      420
+    ],
+    "size": [
+      47,
+      51
+    ]
+  },
+  {
+    "source": "image_2",
+    "asset": "reminder_icon",
+    "file": "image_2/reminder_icon.png",
+    "crop_box": [
+      56,
+      455,
+      104,
+      510
+    ],
+    "size": [
+      48,
+      55
+    ]
+  },
+  {
+    "source": "image_2",
+    "asset": "ask_check_icon",
+    "file": "image_2/ask_check_icon.png",
+    "crop_box": [
+      56,
+      535,
+      104,
+      590
+    ],
+    "size": [
+      48,
+      55
+    ]
+  },
+  {
+    "source": "image_2",
+    "asset": "condition_icon",
+    "file": "image_2/condition_icon.png",
+    "crop_box": [
+      56,
+      618,
+      105,
+      674
+    ],
+    "size": [
+      49,
+      56
+    ]
+  },
+  {
+    "source": "image_2",
+    "asset": "action_icon",
+    "file": "image_2/action_icon.png",
+    "crop_box": [
+      56,
+      700,
+      105,
+      754
+    ],
+    "size": [
+      49,
+      54
+    ]
+  },
+  {
+    "source": "image_2",
+    "asset": "workflow_trigger_icon",
+    "file": "image_2/workflow_trigger_icon.png",
+    "crop_box": [
+      663,
+      352,
+      710,
+      402
+    ],
+    "size": [
+      47,
+      50
+    ]
+  },
+  {
+    "source": "image_2",
+    "asset": "workflow_reminder_icon",
+    "file": "image_2/workflow_reminder_icon.png",
+    "crop_box": [
+      660,
+      455,
+      710,
+      505
+    ],
+    "size": [
+      50,
+      50
+    ]
+  },
+  {
+    "source": "image_2",
+    "asset": "workflow_chat_icon",
+    "file": "image_2/workflow_chat_icon.png",
+    "crop_box": [
+      660,
+      555,
+      710,
+      605
+    ],
+    "size": [
+      50,
+      50
+    ]
+  },
+  {
+    "source": "image_2",
+    "asset": "workflow_condition_icon",
+    "file": "image_2/workflow_condition_icon.png",
+    "crop_box": [
+      710,
+      635,
+      785,
+      705
+    ],
+    "size": [
+      75,
+      70
+    ]
+  },
+  {
+    "source": "image_2",
+    "asset": "workflow_success_icon",
+    "file": "image_2/workflow_success_icon.png",
+    "crop_box": [
+      465,
+      755,
+      515,
+      807
+    ],
+    "size": [
+      50,
+      52
+    ]
+  },
+  {
+    "source": "image_2",
+    "asset": "workflow_followup_icon",
+    "file": "image_2/workflow_followup_icon.png",
+    "crop_box": [
+      845,
+      755,
+      895,
+      807
+    ],
+    "size": [
+      50,
+      52
+    ]
+  },
+  {
+    "source": "image_2",
+    "asset": "voice_waveform",
+    "file": "image_2/voice_waveform.png",
+    "crop_box": [
+      1285,
+      350,
+      1515,
+      430
+    ],
+    "size": [
+      230,
+      80
+    ]
+  },
+  {
+    "source": "image_2",
+    "asset": "active_flow_gym_icon",
+    "file": "image_2/active_flow_gym_icon.png",
+    "crop_box": [
+      1200,
+      650,
+      1250,
+      700
+    ],
+    "size": [
+      50,
+      50
+    ]
+  },
+  {
+    "source": "image_2",
+    "asset": "active_flow_meal_icon",
+    "file": "image_2/active_flow_meal_icon.png",
+    "crop_box": [
+      1200,
+      720,
+      1250,
+      770
+    ],
+    "size": [
+      50,
+      50
+    ]
+  },
+  {
+    "source": "image_2",
+    "asset": "active_flow_check_icon",
+    "file": "image_2/active_flow_check_icon.png",
+    "crop_box": [
+      1200,
+      790,
+      1250,
+      840
+    ],
+    "size": [
+      50,
+      50
+    ]
+  },
+  {
+    "source": "image_3",
+    "asset": "brand_logo",
+    "file": "image_3/brand_logo.png",
+    "crop_box": [
+      90,
+      25,
+      205,
+      70
+    ],
+    "size": [
+      115,
+      45
+    ]
+  },
+  {
+    "source": "image_3",
+    "asset": "header_avatar",
+    "file": "image_3/header_avatar.png",
+    "crop_box": [
+      1410,
+      20,
+      1465,
+      72
+    ],
+    "size": [
+      55,
+      52
+    ]
+  },
+  {
+    "source": "image_3",
+    "asset": "home_hero_landscape_person",
+    "file": "image_3/home_hero_landscape_person.png",
+    "crop_box": [
+      60,
+      245,
+      900,
+      468
+    ],
+    "size": [
+      840,
+      223
+    ]
+  },
+  {
+    "source": "image_3",
+    "asset": "bench_press_sprite",
+    "file": "image_3/bench_press_sprite.png",
+    "crop_box": [
+      65,
+      565,
+      205,
+      690
+    ],
+    "size": [
+      140,
+      125
+    ]
+  },
+  {
+    "source": "image_3",
+    "asset": "shoulder_press_sprite",
+    "file": "image_3/shoulder_press_sprite.png",
+    "crop_box": [
+      235,
+      565,
+      365,
+      690
+    ],
+    "size": [
+      130,
+      125
+    ]
+  },
+  {
+    "source": "image_3",
+    "asset": "dips_sprite",
+    "file": "image_3/dips_sprite.png",
+    "crop_box": [
+      405,
+      565,
+      535,
+      690
+    ],
+    "size": [
+      130,
+      125
+    ]
+  },
+  {
+    "source": "image_3",
+    "asset": "lateral_raise_sprite",
+    "file": "image_3/lateral_raise_sprite.png",
+    "crop_box": [
+      575,
+      565,
+      705,
+      690
+    ],
+    "size": [
+      130,
+      125
+    ]
+  },
+  {
+    "source": "image_3",
+    "asset": "triceps_pushdown_sprite",
+    "file": "image_3/triceps_pushdown_sprite.png",
+    "crop_box": [
+      740,
+      565,
+      875,
+      690
+    ],
+    "size": [
+      135,
+      125
+    ]
+  },
+  {
+    "source": "image_3",
+    "asset": "agent_headphone_illustration",
+    "file": "image_3/agent_headphone_illustration.png",
+    "crop_box": [
+      1300,
+      285,
+      1480,
+      450
+    ],
+    "size": [
+      180,
+      165
+    ]
+  },
+  {
+    "source": "image_3",
+    "asset": "progress_chart_art",
+    "file": "image_3/progress_chart_art.png",
+    "crop_box": [
+      1090,
+      535,
+      1485,
+      645
+    ],
+    "size": [
+      395,
+      110
+    ]
+  },
+  {
+    "source": "image_3",
+    "asset": "consistency_tree_illustration",
+    "file": "image_3/consistency_tree_illustration.png",
+    "crop_box": [
+      1370,
+      790,
+      1490,
+      950
+    ],
+    "size": [
+      120,
+      160
+    ]
+  },
+  {
+    "source": "image_3",
+    "asset": "consistency_pixel_landscape",
+    "file": "image_3/consistency_pixel_landscape.png",
+    "crop_box": [
+      50,
+      920,
+      1490,
+      1020
+    ],
+    "size": [
+      1440,
+      100
+    ]
+  },
+  {
+    "source": "image_4",
+    "asset": "rudra_full_logo_lockup",
+    "file": "image_4/rudra_full_logo_lockup.png",
+    "crop_box": [
+      0,
+      0,
+      1536,
+      1024
+    ],
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  {
+    "source": "image_4",
+    "asset": "rudra_symbol_only",
+    "file": "image_4/rudra_symbol_only.png",
+    "crop_box": [
+      535,
+      245,
+      1010,
+      600
+    ],
+    "size": [
+      475,
+      355
+    ]
+  },
+  {
+    "source": "image_4",
+    "asset": "rudra_wordmark_only",
+    "file": "image_4/rudra_wordmark_only.png",
+    "crop_box": [
+      450,
+      610,
+      1085,
+      790
+    ],
+    "size": [
+      635,
+      180
+    ]
+  },
+  {
+    "source": "image_5",
+    "asset": "brand_logo",
+    "file": "image_5/brand_logo.png",
+    "crop_box": [
+      80,
+      17,
+      224,
+      67
+    ],
+    "size": [
+      144,
+      50
+    ]
+  },
+  {
+    "source": "image_5",
+    "asset": "header_avatar",
+    "file": "image_5/header_avatar.png",
+    "crop_box": [
+      1408,
+      15,
+      1460,
+      68
+    ],
+    "size": [
+      52,
+      53
+    ]
+  },
+  {
+    "source": "image_5",
+    "asset": "plan_hero_landscape_person",
+    "file": "image_5/plan_hero_landscape_person.png",
+    "crop_box": [
+      560,
+      70,
+      1485,
+      241
+    ],
+    "size": [
+      925,
+      171
+    ]
+  },
+  {
+    "source": "image_5",
+    "asset": "weekly_push_icon",
+    "file": "image_5/weekly_push_icon.png",
+    "crop_box": [
+      92,
+      385,
+      164,
+      455
+    ],
+    "size": [
+      72,
+      70
+    ]
+  },
+  {
+    "source": "image_5",
+    "asset": "weekly_pull_icon",
+    "file": "image_5/weekly_pull_icon.png",
+    "crop_box": [
+      242,
+      385,
+      315,
+      455
+    ],
+    "size": [
+      73,
+      70
+    ]
+  },
+  {
+    "source": "image_5",
+    "asset": "weekly_legs_icon",
+    "file": "image_5/weekly_legs_icon.png",
+    "crop_box": [
+      392,
+      385,
+      465,
+      455
+    ],
+    "size": [
+      73,
+      70
+    ]
+  },
+  {
+    "source": "image_5",
+    "asset": "weekly_rest_icon",
+    "file": "image_5/weekly_rest_icon.png",
+    "crop_box": [
+      845,
+      385,
+      918,
+      455
+    ],
+    "size": [
+      73,
+      70
+    ]
+  },
+  {
+    "source": "image_5",
+    "asset": "squat_sprite",
+    "file": "image_5/squat_sprite.png",
+    "crop_box": [
+      160,
+      625,
+      224,
+      674
+    ],
+    "size": [
+      64,
+      49
+    ]
+  },
+  {
+    "source": "image_5",
+    "asset": "deadlift_sprite",
+    "file": "image_5/deadlift_sprite.png",
+    "crop_box": [
+      160,
+      682,
+      224,
+      730
+    ],
+    "size": [
+      64,
+      48
+    ]
+  },
+  {
+    "source": "image_5",
+    "asset": "leg_press_sprite",
+    "file": "image_5/leg_press_sprite.png",
+    "crop_box": [
+      160,
+      738,
+      224,
+      790
+    ],
+    "size": [
+      64,
+      52
+    ]
+  },
+  {
+    "source": "image_5",
+    "asset": "leg_extension_sprite",
+    "file": "image_5/leg_extension_sprite.png",
+    "crop_box": [
+      160,
+      795,
+      224,
+      845
+    ],
+    "size": [
+      64,
+      50
+    ]
+  },
+  {
+    "source": "image_5",
+    "asset": "leg_curl_sprite",
+    "file": "image_5/leg_curl_sprite.png",
+    "crop_box": [
+      160,
+      850,
+      224,
+      901
+    ],
+    "size": [
+      64,
+      51
+    ]
+  },
+  {
+    "source": "image_5",
+    "asset": "plan_template_ppl_illustration",
+    "file": "image_5/plan_template_ppl_illustration.png",
+    "crop_box": [
+      1035,
+      380,
+      1120,
+      450
+    ],
+    "size": [
+      85,
+      70
+    ]
+  },
+  {
+    "source": "image_5",
+    "asset": "plan_template_upper_lower_illustration",
+    "file": "image_5/plan_template_upper_lower_illustration.png",
+    "crop_box": [
+      1035,
+      475,
+      1120,
+      545
+    ],
+    "size": [
+      85,
+      70
+    ]
+  },
+  {
+    "source": "image_5",
+    "asset": "plan_template_full_body_illustration",
+    "file": "image_5/plan_template_full_body_illustration.png",
+    "crop_box": [
+      1035,
+      570,
+      1120,
+      640
+    ],
+    "size": [
+      85,
+      70
+    ]
+  },
+  {
+    "source": "image_5",
+    "asset": "build_plan_icon",
+    "file": "image_5/build_plan_icon.png",
+    "crop_box": [
+      1050,
+      705,
+      1110,
+      770
+    ],
+    "size": [
+      60,
+      65
+    ]
+  }
+]
