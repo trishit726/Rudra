@@ -457,7 +457,12 @@ function CallReminderSetup() {
 function VoicePage() {
   return <main className="page-wrap section-page voice-page voice-page-redesign">
     <section className="voice-hero">
-      <img className="voice-frame-art" src={V('background','voice_agent_hero_banner')} alt="Pixel-art Voice Agent banner" />
+      <img className="voice-frame-art" src={A('image_2','voice_agent_hero_landscape')} alt="Pixel-art Voice Agent banner" />
+      <div className="voice-hero-copy">
+        <span className="eyebrow"><i /> YOUR ROUTINE, WITH SUPPORT</span>
+        <h1>Your coach,<br /><em>in your corner.</em></h1>
+        <p>Personalized fitness calls to help you stay consistent.</p>
+      </div>
     </section>
     <CallReminderSetup />
   </main>;
